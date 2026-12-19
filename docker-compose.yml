@@ -40,7 +40,7 @@ services:
       # After a version bump, upgrade the system tables on start (backs them up first)
       - MARIADB_AUTO_UPGRADE=1
   nextcloud: ## Nextcloud PHP CMS
-    image: nextcloud:35.0.3
+    image: nextcloud:35.0.4
     restart: always
     ports:
       - 127.0.0.1:${NEXTCLOUD_PORT}:80
