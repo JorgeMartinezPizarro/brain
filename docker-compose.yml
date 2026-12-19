@@ -1,6 +1,6 @@
 services:
   wordpress: ## Wordpress CMS
-    image: wordpress:7.1.4-php8.3-apache
+    image: wordpress:7.2.0-php8.3-apache
     restart: always
     ports:
       - 127.0.0.1:${WORDPRESS_PORT}:80
@@ -26,7 +26,7 @@ services:
       - ${DATA_DIR:?set DATA_DIR in .env}/volumes/mysql:/var/lib/mysql
 
   mariadb: ## DB for nextcloud
-    image: mariadb:12.3.3
+    image: mariadb:12.3.4
     restart: always
     # No binlog: nothing replicates and backups copy the whole folder; with it on, binlog.* grew without limit
     command: --transaction-isolation=READ-COMMITTED
@@ -61,13 +61,13 @@ services:
       - NEXTCLOUD_ADMIN_PASSWORD=${NEXTCLOUD_ADMIN_PASSWORD}
       - NEXTCLOUD_TRUSTED_DOMAINS=${NEXTCLOUD_DOMAIN}
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - ${DATA_DIR:?set DATA_DIR in .env}/volumes/redis:/data
   matrix:
-    image: matrixdotorg/synapse:v1.165.0
+    image: matrixdotorg/synapse:v1.167.1
     ports:
       - 127.0.0.1:${MATRIX_PORT}:8008
     volumes:
